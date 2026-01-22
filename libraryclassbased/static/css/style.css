@@ -1,0 +1,17 @@
+body {
+      background-color:#c5c6c7;
+      color:black;
+    }
+
+  .navbar-nav .nav-item {
+    font-style: italic;
+  }
+
+  .navbar-nav .nav-link {
+    color: red !important;
+  }
+
+  .navbar-brand {
+    font-style: italic;
+    color: red; /* optional: make it red too */
+}

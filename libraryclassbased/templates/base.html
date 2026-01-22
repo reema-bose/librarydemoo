@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Library App{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+      .table-bordered{
+      border-color:red;
+      border-width:3px;
+      }
+        .navbar-nav .nav-item {
+    font-style: italic;
+  }
+
+  .navbar-nav .nav-link {
+    color: red !important;
+  }
+
+  .navbar-brand {
+    font-style: italic;
+    color: red; /* optional: make it red too */
+}
+body {
+      background-color:#c5c6c7;
+      color:black;
+      font-family:Times New Roman;
+    }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">LibraryApp</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <!-- Centered Menu -->
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'books:home' %}">Home</a>
+        </li>
+          {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'books:addbooks' %}">Add Books</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'books:viewbooks' %}">View Books</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'users:userlogout' %}">Logout</a>
+        </li>
+          {% else %}
+          <li class="nav-item">
+          <a class="nav-link active" href="{% url 'users:register' %}">Register</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'users:userlogin' %}">Login</a>
+        </li>
+      </ul>
+        {% endif %}
+
+      {% if user.is_authenticated %}
+      <form action="{%  url 'books:search'  %}" class="d-flex">
+        <input class="form-control" type="search" name="q" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+        {% endif %}
+
+    </div>
+  </div>
+</nav>
+
+<!-- Page-specific content -->
+
+    {% block content %}
+    <h2>Welcome to Library App</h2>
+    {% endblock %}
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
